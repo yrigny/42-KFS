@@ -10,12 +10,15 @@ CFLAGS		= -m32 -Wall -Wextra -Werror -Iinclude \
 ASMFLAGS	= -f elf32
 LDFLAGS 	= -m elf_i386 -T linker.ld
 
-SRC_ASM		= boot/boot.asm
+SRC_ASM		= boot/boot.asm \
+				boot/gdt_flush.asm
 SRC_C		= src/kernel.c \
 				src/vga.c \
 				src/string.c \
 				src/printf.c \
-				src/keyboard.c
+				src/keyboard.c \
+				src/gdt.c \
+				src/stack.c
 OBJ			= $(SRC_ASM:.asm=.o) $(SRC_C:.c=.o)
 
 all: $(NAME)
