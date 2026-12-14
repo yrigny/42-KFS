@@ -18,6 +18,19 @@ void	fprint_int(int n)
 	}
 }
 
+void	fprint_padding(const char **ptr)
+{
+	int padding_width = 0;
+	*ptr += 1;	// Move past the '0' character
+	while (**ptr >= '0' && **ptr <= '9') {
+		padding_width = padding_width * 10 + (**ptr - '0');
+		(*ptr)++;
+	}
+	for (int i = 0; i < padding_width; i++) {
+		vga_putchar(' ');
+	}
+}
+
 void	kvprintf(const char *fstr, va_list ap)
 {
 	for (const char *ptr = fstr; *ptr != '\0'; ptr++) {
@@ -26,6 +39,8 @@ void	kvprintf(const char *fstr, va_list ap)
 			continue;
 		}
 		ptr++;	// Step to the next character after '%'
+		if (*ptr == '0')
+			fprint_padding(&ptr);
 		switch (*ptr) {
 			case 'c':	// Get the argument as int and cast to char
 				vga_putchar((char)va_arg(ap, int));
