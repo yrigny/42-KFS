@@ -7,6 +7,7 @@ void kernel_main(void)
 {
 	gdt_init();
 	vga_init();
+	gdt_dump();
 
     kprintk(KERN_DEBUG "VGA buffer at 0x%x\n", 0xB8000);
     kprintk(KERN_WARN  "Low memory: %d KB remaining\n", 512);

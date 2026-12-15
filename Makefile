@@ -49,6 +49,9 @@ iso: $(NAME)
 run: $(NAME)
 	qemu-system-i386 -kernel $(NAME)
 
+run-gdt: $(NAME)
+	qemu-system-i386 -kernel $(NAME) -monitor stdio
+
 run-iso: iso
 	qemu-system-i386 -cdrom $(ISO)
 

@@ -48,14 +48,21 @@ void gdt_dump(void)
             cur.base, (u32)cur.limit, cs, ds, ss);
     kprintf("sel  name    base     limit acc fl type ring\n");
 
+    static const char *const names[GDT_ENTRIES] = {
+        "null", "kcode", "kdata", "kstack", "ucode", "udata", "ustack"
+    };
+
     struct gdt_entry *e = (struct gdt_entry *)cur.base;
     int count = (cur.limit + 1) / 8;
     for (int i = 0; i < count; i++) {
         u32 base  = e[i].base_low | ((u32)e[i].base_mid << 16) | ((u32)e[i].base_high << 24);
         u32 limit = e[i].limit_low | ((u32)(e[i].gran & 0x0F) << 16);
-        const char *type = (e[i].access == 0) ? "-" : (e[i].access & 0x08) ? "code" : "data";
+        const char *type = (e[i].access == 0) ? "-"
+                         : !(e[i].access & 0x10) ? "sys"
+                         : (e[i].access & 0x08) ? "code" : "data";
+        const char *name = (cur.base == GDT_ADDRESS && i < GDT_ENTRIES) ? names[i] : type;
         kprintf("0x%02x %-7s %08x %05x %02x  %x  %-4s %d\n",
-				i * 8, type, base, limit, e[i].access, (e[i].gran >> 4) & 0x0F,
-				(e[i].access & 0x10) ? "code" : "data", e[i].access & 0x03);
+				i * 8, name, base, limit, e[i].access, (e[i].gran >> 4) & 0x0F,
+				type, (e[i].access >> 5) & 0x03);
     }
 }
