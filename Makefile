@@ -10,15 +10,14 @@ CFLAGS		= -m32 -Wall -Wextra -Werror -Iinclude \
 ASMFLAGS	= -f elf32
 LDFLAGS 	= -m elf_i386 -T linker.ld
 
-SRC_ASM		= boot/boot.asm \
-				boot/gdt_flush.asm
+SRC_ASM		= boot/boot.asm
 SRC_C		= src/kernel.c \
 				src/vga.c \
 				src/string.c \
 				src/printf.c \
 				src/keyboard.c \
 				src/gdt.c \
-				src/stack.c
+				src/shell.c
 OBJ			= $(SRC_ASM:.asm=.o) $(SRC_C:.c=.o)
 
 all: $(NAME)
@@ -64,4 +63,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re run run-iso iso
+.PHONY: all clean fclean re run run-gdt run-iso iso

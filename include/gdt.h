@@ -1,7 +1,7 @@
 #ifndef GDT_H
 #define GDT_H
 
-#include "types.h"
+#include "libk.h"
 
 #define GDT_ADDRESS	0x00000800
 #define GDT_ENTRIES	7
@@ -14,17 +14,17 @@
 #define SEL_USTACK	(0x30 | 3)     /* 0x33 */
 
 struct gdt_entry {
-	u16 limit_low;
-	u16 base_low;
-	u8	base_mid;
-	u8	access;
-	u8	gran;
-	u8	base_high;
+	uint16_t limit_low;
+	uint16_t base_low;
+	uint8_t	base_mid;
+	uint8_t	access;
+	uint8_t	gran;
+	uint8_t	base_high;
 } __attribute__((packed));
 
 struct gdt_ptr {
-	u16 limit;
-	u32 base;
+	uint16_t limit;
+	uint32_t base;
 } __attribute__((packed));
 
 void gdt_init(void);

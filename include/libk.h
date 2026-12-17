@@ -28,7 +28,7 @@ size_t	strlen(const char *s);
 int		strcmp(const char *s1, const char *s2);
 int		strncmp(const char *s1, const char *s2, size_t n);
 
-/* Printf /Printk functions */
+/* Printf / Printk functions */
 void	kvprintf(const char *fstr, va_list ap);
 void	kprintf(const char *fstr, ...);
 void	kprintk(const char *fstr, ...);
